@@ -1,6 +1,38 @@
 # Markdown links to html links in C#
 
-### Simple case of converting a single known Markdown link to Html
+## Final C# code solution
+
+``` c#
+using System;
+using System.Text.RegularExpressions;
+
+class Program
+{
+   static void Main()
+   {
+       string markdownLink = "[OpenAI](https://www.openai.com)";
+       string htmlLink = ConvertMarkdownLinkToHtml(markdownLink);
+       Console.WriteLine(htmlLink);
+   }
+
+   static string ConvertMarkdownLinksToHtml( string markdownBlock )
+   {
+      string pattern = @"\[(?<text>[^\]]+)\]\((?<url>[^)]+)\)";
+
+      // Replace Markdown links with HTML links
+      string htmlBlock = Regex.Replace( markdownBlock , pattern , "<a href=\"${url}\">${text}</a>" );
+      return htmlBlock;
+   }
+}
+```
+
+### Input
+`Footnote / disclaimer with markdown links like [Offering Circular](https://example.com/) and [Risks related to this offering](https://example.com/)`
+
+### Output
+`Footnote / disclaimer with markdown links like <a href="https://example.com/">Offering Circular</a> and <a href="https://example.com/">Risks related to this offering</a>`
+
+## Simple case of converting a single known Markdown link to Html
 
 Here is a simple example of how you can convert a Markdown link to an HTML link in .NET using C#:
 
@@ -38,7 +70,7 @@ Replacement: The replacement string `<a href=\"$2\">$1</a>` constructs the HTML 
 
 This code will convert a Markdown link like `[OpenAI](https://www.openai.com)` to an HTML link like `<a href="https://www.openai.com">OpenAI</a>`.
 
-### Bit more complex, extracting out all the Markdown links in an arbitrary markdown block.
+## Bit more complex extracting out all the Markdown links in an arbitrary markdown block.
 
 > Given the following Markdown, what RegEx expression would find all the markdown links in the text? Footnote / disclaimer with markdown links like [Offering Circular](https://example.com/) and [Risks related to this offering](https://example.com/)
 
